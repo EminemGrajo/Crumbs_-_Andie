@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf7f1">
+  <title>Crumbs & Andie | Artisan Cakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Small-batch cakes, made with love · Order ahead for your special day</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Crumbs and Andie home">
+      <span class="brand-mark">C<span>&</span>A</span>
+      <span class="brand-name">Crumbs <i>&</i> Andie<small>ARTISAN CAKES</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#cakes">Our Cakes</a><a href="#custom">Custom Cake</a><a href="#about">About</a>
+    </nav>
+    <button class="cart-button" id="openCartBtn" type="button" aria-label="Open shopping cart">
+      <span>Cart</span><span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">BAKED FOR YOUR MOMENTS</p>
+        <h1>Small-batch cakes.<br><em>Big-hearted</em> celebrations.</h1>
+        <p class="hero-text">Thoughtfully made artisan cakes for birthdays, gatherings, and all the little moments worth celebrating.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#cakes">Explore our cakes</a><a class="text-link" href="#custom">Create a custom cake <span>↗</span></a></div>
+        <div class="hero-note"><span class="note-dot"></span> Made to order · Freshly prepared</div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Decorated artisan celebration cake">
+        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85" alt="Elegant decorated celebration cake"></div>
+        <div class="floating-note"><span>Made with</span><strong>♡</strong><span>in every layer</span></div>
+      </div>
+    </section>
+
+    <section class="section cakes-section" id="cakes">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE SIGNATURE COLLECTION</p><h2>A little something <em>sweet.</em></h2></div>
+        <p>Our customer favorites, baked in small batches and finished by hand.</p>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="custom-section" id="custom">
+      <div class="custom-intro">
+        <p class="eyebrow">MADE JUST FOR YOU</p>
+        <h2>Your cake,<br><em>your way.</em></h2>
+        <p>Choose your cake size, flavor, and frosting. Add a little message to make it yours.</p>
+        <div class="custom-small">Every custom cake is prepared to order. Final availability will be confirmed through Messenger.</div>
+      </div>
+      <div class="custom-card">
+        <div class="field-row">
+          <label>Cake size<select id="cakeSize"><option value="6">6-inch · ₱480</option><option value="8">8-inch · ₱680</option><option value="tier">Two-tier · ₱1,250</option></select></label>
+          <label>Flavor<select id="cakeFlavor"><option value="Vanilla Bean">Vanilla Bean · No extra charge</option><option value="Dark Chocolate">Dark Chocolate · +₱60</option><option value="Ube Custard">Ube Custard · +₱80</option><option value="Dulce de Leche">Dulce de Leche · +₱60</option></select></label>
+        </div>
+        <label>Frosting<select id="cakeFrosting"><option value="Swiss Meringue">Swiss Meringue · No extra charge</option><option value="Cream Cheese">Cream Cheese · +₱50</option><option value="Ganache Drip">Ganache Drip · +₱100</option></select></label>
+        <label>Cake message <span class="optional">(optional, up to 30 characters)</span><input id="cakeMessage" type="text" maxlength="30" placeholder="e.g. Happy Birthday!"></label>
+        <div class="custom-total"><div><span class="muted">Your custom cake</span><strong id="customDescription">6-inch · Vanilla Bean</strong></div><strong class="price" id="customPrice">₱480</strong></div>
+        <button class="button button-dark full-width" id="addCustomBtn" type="button">Add custom cake to cart</button>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-image"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85" alt="Freshly prepared dessert"></div>
+      <div><p class="eyebrow">A SWEET LITTLE STORY</p><h2>Baked with care,<br><em>shared with joy.</em></h2><p>At Crumbs & Andie, we believe every celebration deserves something special. Our cakes are made to order with thoughtful details, comforting flavors, and a whole lot of heart.</p><a href="#cakes" class="text-link">Find your favorite <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#home">Crumbs <i>&</i> Andie</a><span>Made for moments worth remembering. ♡</span><span>© <span id="year"></span> Crumbs & Andie</span></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart</h2></div><button class="icon-button" id="closeCartBtn" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>♡</span><h3>Your cart is waiting</h3><p>Add a little sweetness to your day.</p><button class="text-link" id="continueShoppingBtn">Continue shopping ↗</button></div>
+    <div class="cart-footer" id="cartFooter"><div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">₱0</strong></div><p class="muted tiny">Delivery fee, if applicable, will be confirmed before your order is finalized.</p><button class="button button-dark full-width" id="checkoutBtn">Continue to order details</button></div>
+  </aside>
+
+  <section class="checkout-modal" id="checkoutModal" aria-hidden="true" aria-labelledby="checkoutTitle">
+    <div class="modal-header"><div><p class="eyebrow">ALMOST THERE</p><h2 id="checkoutTitle">Your order details</h2></div><button class="icon-button" id="closeCheckoutBtn" aria-label="Close order form">×</button></div>
+    <form id="orderForm">
+      <div class="form-grid">
+        <label>Full name<input name="customerName" required maxlength="80" autocomplete="name" placeholder="Your full name"></label>
+        <label>Mobile number<input name="phone" required type="tel" maxlength="25" autocomplete="tel" placeholder="09XX XXX XXXX"></label>
+        <label>Order type<select name="fulfillment" id="fulfillment" required><option value="Pickup">Bakery pickup</option><option value="Delivery">Delivery</option></select></label>
+        <label>Preferred date<input name="orderDate" id="orderDate" type="date" required></label>
+        <label class="full-field" id="addressField">Delivery address <span class="optional">(required for delivery)</span><textarea name="address" id="customerAddress" rows="2" placeholder="House number, street, barangay, city"></textarea></label>
+        <label class="full-field">Notes <span class="optional">(optional)</span><textarea name="notes" rows="2" maxlength="300" placeholder="Any extra instructions?"></textarea></label>
+      </div>
+      <div class="payment-box">
+        <p class="eyebrow">PAYMENT METHOD</p>
+        <label class="payment-option"><input type="radio" name="payment" value="GCash" checked><span><strong>GCash</strong><small>Payment instructions will be confirmed in Messenger.</small></span></label>
+        <label class="payment-option"><input type="radio" name="payment" value="Maya"><span><strong>Maya</strong><small>Payment instructions will be confirmed in Messenger.</small></span></label>
+        <label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery / Pickup"><span><strong>Cash on Delivery / Pickup</strong><small>Pay when your order is delivered or picked up.</small></span></label>
+      </div>
+      <div class="review-box"><div class="review-title">Order summary</div><div id="checkoutSummary"></div><div class="review-total"><span>Items subtotal</span><strong id="checkoutTotal">₱0</strong></div><p class="tiny muted">Any delivery fee will be confirmed with you in Messenger before the order is accepted.</p></div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="button button-dark full-width" type="submit">Copy order & open Messenger <span>↗</span></button>
+      <p class="tiny muted modal-footnote">Your order is not submitted until you paste the copied details into Messenger and press Send.</p>
+    </form>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
