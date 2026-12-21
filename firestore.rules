@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == "Anncherylchiu@gmail.com";
+    }
+
+    match /orders/{orderId} {
+      // Customers may submit orders, but cannot read, edit, or delete orders.
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'customerName', 'phone', 'fulfillment', 'orderDate',
+          'address', 'payment', 'items', 'subtotal', 'status', 'createdAt'
+        ])
+        && request.resource.data.customerName is string
+        && request.resource.data.customerName.size() > 0
+        && request.resource.data.customerName.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 0
+        && request.resource.data.phone.size() <= 25
+        && request.resource.data.fulfillment in ['Pickup', 'Delivery']
+        && request.resource.data.payment in ['GCash', 'Maya', 'Cash on Delivery / Pickup']
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.subtotal is number
+        && request.resource.data.subtotal >= 0
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 30
+        && (request.resource.data.fulfillment != 'Delivery'
+          || (request.resource.data.address is string
+            && request.resource.data.address.size() > 0
+            && request.resource.data.address.size() <= 500));
+
+      allow read, update, delete: if isOwner();
+    }
+  }
+}

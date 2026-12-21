@@ -1,0 +1,32 @@
+CRUMBS & ANDIE — FIREBASE WEBSITE
+
+FILES
+- index.html: customer website, cart, checkout, contact section, admin area
+- style.css: existing design plus new admin/contact styles
+- script.js: Firebase Firestore orders + Firebase Authentication admin login
+- firestore.rules: database access rules
+
+IMPORTANT SETUP BEFORE TESTING
+1. In Firebase Console > Build > Firestore Database, create a database.
+2. In Firebase Console > Build > Authentication > Get started > Sign-in method, enable Email/Password.
+3. In Authentication > Users, add the owner's admin email and password manually.
+   Do not add a public sign-up page to this website.
+4. Open script.js and replace:
+   REPLACE_WITH_YOUR_ADMIN_EMAIL
+   with the exact admin email you created.
+5. Open firestore.rules and replace the same placeholder with that exact admin email.
+6. In Firestore Database > Rules, paste the complete contents of firestore.rules and click Publish.
+7. Serve the website through a local web server (for example VS Code Live Server) or deploy it to a static host using HTTPS.
+   Do not test by double-clicking index.html as a file.
+
+SECURITY NOTES
+- Customers can create orders but cannot read, update, or delete orders.
+- Only the configured owner email can read and manage orders.
+- Never place an admin password in script.js or any public file.
+- Firebase web apiKey is a project identifier, not an admin password. Keep the Firestore rules restrictive.
+- The sales summary counts orders with status "Completed" only; it uses item subtotal and does not include delivery fees.
+- GCash/Maya are payment method selections only; this website does not automatically collect or verify e-wallet payments.
+
+PRODUCT / CONTACT EDITS
+- Cake names, descriptions, prices and images are in the PRODUCTS array in script.js.
+- Contact details are in the Contact Us section in index.html.
